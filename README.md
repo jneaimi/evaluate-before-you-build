@@ -1,57 +1,25 @@
 # Evaluate Before You Build
 
-A structured thinking framework for disciplined AI-assisted coding. Two Claude Code skills that ensure you think before you prompt — closing the gap between "it works" and "it holds."
+The tactical pipeline for disciplined AI-assisted coding. Three Claude Code skills — `/design`, `/plan`, `/prebuild` — that pair with [`/think`](https://github.com/jneaimi/blooms-ai-collaboration) to close the gap between "it works" and "it holds."
 
 ## The Problem
 
 AI coding assistants generate working code fast. But "works" and "holds in production" are different things. The gap isn't technical — it's cognitive. Nobody asked the right questions before the first prompt.
 
-## The Framework
+## The Pipeline
 
-**Evaluate Before You Build** is based on Bloom's AI Collaboration model. The human leads evaluation and judgment. The AI handles research and execution. Both collaborate on analysis.
-
-```
-  Level 6: Create       HUMAN leads     Direction and vision
-  Level 5: Evaluate     HUMAN leads     Judgment and decisions
-  Level 4: Analyze      COLLABORATE     Research and comparison
-  ─────────────────────────────────────────────────────────
-  Level 3: Apply        AI leads        Draft, build, produce
-  Level 2: Understand   AI leads        Explain in plain language
-  Level 1: Remember     AI alone        Save and document
-```
-
-The key insight: most vibe coding starts at Level 3 (Apply). Production-ready code requires starting at Level 5 (Evaluate).
-
-## Four Skills
-
-Each skill applies the same Bloom ladder through a different lens. The pipeline runs:
+This repo holds three skills that take a decision through to working code. They sit downstream of [`/think`](https://github.com/jneaimi/blooms-ai-collaboration) (the strategic framework — *whether* and *why*).
 
 ```
-/think  ──►  /design  ──►  /plan   ──►  /prebuild
-(why?)       (what       (when/who?)    (build it)
-              shape?)
+  /think  ──►  /design  ──►  /plan   ──►  /prebuild
+  (why?)       (what       (when/who?)    (build it)
+   ↑            shape?)
+   │
+   in a separate repo:
+   github.com/jneaimi/blooms-ai-collaboration
 ```
 
-You rarely need all four. Pick the entry point that matches the work in front of you.
-
-### `/think` — Full Framework (strategic lens) — v2.0
-
-The complete Bloom's AI Collaboration model. Use for architecture decisions, project planning, business strategy, content planning, legal agreements, life decisions — any complex decision where *whether* and *why* are still open.
-
-**Two modes:**
-- `/think quick [topic]` — 3 questions only (Purpose, Success, Scope). For low-stakes daily decisions, personal-pillar work, fast exploration.
-- `/think [topic]` — Full deep mode. 6+3 evaluative questions, mandatory L4↔L5 spiral, mandatory deliverable, vault save.
-
-**Core ideas:**
-- **Auditability is the trust boundary.** L1–L3 sit "below the line" because their output has an external referent (source, document, runtime) — verifiable. L4–L6 sit above because the human's judgment is the only ground truth.
-- **6+3 universal questions.** Round 1 (Purpose, Resources, Success), Round 2 (Risks, Scope, Commitment) mandatory in deep mode, Round 3 (Assumptions, Reversibility, Falsifiability) mandatory for heavy-commitment decisions.
-- **Mechanical L4↔L5 spiral.** After every Level 4 analysis, the assistant must surface a follow-up question if a new decision was found, or explicitly state "no new decisions surfaced." No silent skips.
-- **Pillar taxonomy.** 9 life pillars (Work/Craft, Decisions, Money, Health, Relationships, Learning, Identity/Direction, Time/Energy, Faith/Meaning) replace the v1 flat domain list. Same skeleton; pillar-adapted question wordings and risk options.
-- **Subcommands:** `/think quick`, `/think continue`, `/think summary`, `/think save`, `/think pillars` (balance tracker), `/think feedback` (friction capture).
-
-**When to use:** New projects, strategic choices, life decisions, anything that affects direction across any pillar.
-
-The full v2.0 framework as a print-grade PDF: [`docs/bloom-framework-v2.pdf`](docs/bloom-framework-v2.pdf) — cover, table of contents, three diagrams, 14 sections.
+Pick the entry point that matches the work in front of you. You rarely need all four.
 
 ### `/design` — Solution Design (architect lens)
 
@@ -90,8 +58,8 @@ A fast, focused pre-build checkpoint for code generation. 6 questions, ~10 minut
 
 | Situation | Use |
 |-----------|-----|
-| "Should we build this?" | `/think` |
-| "Why are we doing this?" | `/think` |
+| "Should we build this?" | [`/think`](https://github.com/jneaimi/blooms-ai-collaboration) |
+| "Why are we doing this?" | [`/think`](https://github.com/jneaimi/blooms-ai-collaboration) |
 | "What's the right shape / architecture?" | `/design` |
 | "Compare approach A vs B" | `/design` |
 | "How should this phase? Who owns what?" | `/plan` |
@@ -107,17 +75,18 @@ A fast, focused pre-build checkpoint for code generation. 6 questions, ~10 minut
 Copy the skill files into your Claude Code skills directory:
 
 ```bash
-# Clone the repo
+# Clone the tactical pipeline
 git clone https://github.com/jneaimi/evaluate-before-you-build.git
-
-# Copy all four skills (includes pillars.md inside think/)
-cp -r evaluate-before-you-build/skills/think    ~/.claude/skills/think
 cp -r evaluate-before-you-build/skills/design   ~/.claude/skills/design
 cp -r evaluate-before-you-build/skills/plan     ~/.claude/skills/plan
 cp -r evaluate-before-you-build/skills/prebuild ~/.claude/skills/prebuild
+
+# Optional: also install /think (the strategic layer)
+git clone https://github.com/jneaimi/blooms-ai-collaboration.git
+cp -r blooms-ai-collaboration/skills/think ~/.claude/skills/think
 ```
 
-All four skills will be available as `/think`, `/design`, `/plan`, and `/prebuild` in your next Claude Code session. The `/think` skill ships with `pillars.md` alongside `SKILL.md` — the pillar taxonomy reference for the 9 life pillars.
+The skills will be available as `/design`, `/plan`, `/prebuild` (and `/think` if you installed the framework repo) in your next Claude Code session.
 
 ### Option 2: Copy-Paste the Snippet
 
@@ -143,33 +112,30 @@ The full snippet with additional configuration is in [`snippets/CLAUDE.md`](snip
 
 ## Examples
 
-- [`examples/think-decision.md`](examples/think-decision.md) — A `/think` session evaluating a distribution strategy
 - [`examples/prebuild-feature.md`](examples/prebuild-feature.md) — A `/prebuild` session before building a Related Insights component
+
+## The Framework
+
+The cognitive foundation for all four skills lives in a separate repo:
+
+**[github.com/jneaimi/blooms-ai-collaboration](https://github.com/jneaimi/blooms-ai-collaboration)** — Bloom's AI Collaboration Framework v2.0. The 6+3 universal questions, the auditability boundary, the 9-pillar life taxonomy, the L4↔L5 spiral, the print-grade PDF.
+
+`/design`, `/plan`, and `/prebuild` apply that framework through different lenses (architect, PM, builder). For the framework itself — and the strategic `/think` skill that runs the full protocol — start there.
 
 ## Background
 
 This framework emerged from building autonomous agent systems and observing where AI-generated code breaks down. The pattern is consistent: code fails not because the AI can't write it, but because nobody defined what "production-ready" means for their specific context.
 
-The full story:
 - [Vibe Coding and the Production Gap](https://jneaimi.com/en/insights/vibe-coding-production-gap) — The research behind the framework
 - [Evaluate Before You Build: A Practitioner's Guide](https://jneaimi.com/en/insights/evaluate-before-you-build) — The walkthrough with a real use case
 
-## Version
+## Version history
 
-**v2.0** (2026-04-25) — Bloom's AI Collaboration Framework rewritten after 25 real /think invocations across 40 days. Changes:
+**v2.1** (2026-04-25) — Repository scope narrowed. `/think` extracted to its own focused repo at [github.com/jneaimi/blooms-ai-collaboration](https://github.com/jneaimi/blooms-ai-collaboration). This repo now holds the three tactical skills (`/design`, `/plan`, `/prebuild`) that pair with the framework.
 
-- **Auditability replaces "trust" as the boundary principle.** The line at L3/L4 is drawn at whether output has an external referent, not at AI capability. L1 rewritten honestly — AI fast at recall, AI hallucinates, the source is the referent.
-- **6 questions become 6+3.** Round 3 — Assumptions, Reversibility, Falsifiability — mandatory for heavy-commitment decisions.
-- **Two operational tiers.** Quick mode (3 questions) for daily work; deep mode (full 6+3, mandatory L4↔L5 spiral, mandatory save) for serious work.
-- **9 pillars replace 10 flat domains.** Work/Craft, Decisions, Money, Health, Relationships, Learning, Identity/Direction, Time/Energy, Faith/Meaning. Same skeleton, pillar-adapted question wordings and risk options. Full taxonomy in `skills/think/pillars.md`.
-- **Mechanical L4↔L5 spiral.** Required loop-back check after every Level 4 analysis. No silent skips.
-- **Failure modes documented** — including auto-fire transparency: when Claude invokes /think because context matched (~40% of historical usage), the assistant must announce it on the first turn.
-- **New subcommands:** `/think pillars` (balance tracker), `/think feedback` (friction capture), `/think quick` (lightweight tier).
-- **Print-grade PDF** of the framework added at [`docs/bloom-framework-v2.pdf`](docs/bloom-framework-v2.pdf).
+**v2.0** (2026-04-25) — Added `/design` and `/plan` skills. Updated `/think` to v2.0 with auditability principle, 6+3 universal questions, 9 pillars, two operational tiers, mechanical L4↔L5 spiral, and documented failure modes.
 
 **v1.0** (2026-04-03) — Initial release. Two skills: `/think` and `/prebuild`.
-
-The framework evolves with practice. Updates are versioned, not continuous.
 
 ## License
 
